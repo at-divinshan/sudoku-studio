@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="description" content="A cozy, modern Sudoku game. Choose your difficulty and solve a fresh puzzle.">
+  <title>Sudoku Studio</title>
+  <link rel="icon" type="image/png" href="assets/cockroach.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Sudoku Studio home">
+        <img class="brand-mark" src="assets/cockroach.png" alt="">
+        <span>Sudoku <span class="brand-light">Studio</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="topbar-note">A little clarity for your next solve</span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.4A8.5 8.5 0 0 1 8.6 3.9 8.5 8.5 0 1 0 20.1 15.4Z"/></svg>
+          <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span aria-hidden="true"></span> YOUR DAILY BRAIN BREAK</p>
+      <h1 id="page-title">Make space to <span>think.</span></h1>
+      <p class="intro-copy">A fresh puzzle, a clear mind. Find your rhythm, one square at a time.</p>
+    </section>
+
+    <section class="workspace" aria-label="Sudoku solver">
+      <div class="board-card">
+        <div class="board-heading">
+          <div>
+            <p class="section-label">YOUR PUZZLE <span id="difficulty-label" class="difficulty-label">EASY</span></p>
+            <h2>Sudoku grid</h2>
+          </div>
+          <div class="game-stats">
+            <div class="timer" aria-label="Elapsed time">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6m-3 0v3"/></svg>
+              <span id="timer">00:00</span>
+            </div>
+            <button id="pause" class="pause-button" type="button">Pause</button>
+          </div>
+        </div>
+        <div class="grid-shell">
+          <div id="grid" role="grid" aria-label="Sudoku grid"></div>
+          <div class="pause-overlay" id="pause-overlay" hidden>
+            <span>Take a breather</span>
+            <button id="overlay-resume" type="button">Resume game</button>
+          </div>
+        </div>
+        <p class="board-caption">Enter digits 1–9 · Use arrow keys to move</p>
+      </div>
+
+      <aside class="control-card" aria-label="Puzzle controls">
+        <div class="control-copy">
+          <p class="section-label">PICK YOUR PACE</p>
+          <h2>Choose a challenge</h2>
+          <p>Every puzzle is freshly generated and has one unique solution.</p>
+        </div>
+
+        <div class="difficulty-picker" role="group" aria-label="Puzzle difficulty">
+          <button class="difficulty-option" type="button" data-difficulty="easy" aria-pressed="true">Easy</button>
+          <button class="difficulty-option" type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
+          <button class="difficulty-option" type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
+        </div>
+
+        <div class="actions">
+          <button id="solve" class="primary" type="button">
+            <span>Solve puzzle</span><span aria-hidden="true">→</span>
+          </button>
+          <div class="secondary-actions">
+            <button id="new-game" type="button">New puzzle</button>
+            <button id="example" type="button">Try example</button>
+          </div>
+          <button id="clear" class="clear-button" type="button">Clear grid</button>
+        </div>
+
+        <div class="status-card">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p class="hint" id="msg" role="status" aria-live="polite">Enter the numbers you know, then press Solve.</p>
+        </div>
+
+        <div class="legend" aria-label="Cell key">
+          <span><i class="legend-given" aria-hidden="true"></i> Given</span>
+          <span><i class="legend-user" aria-hidden="true"></i> Your entry</span>
+          <span><i class="legend-solved" aria-hidden="true"></i> Solution</span>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer">Take it one square at a time.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
